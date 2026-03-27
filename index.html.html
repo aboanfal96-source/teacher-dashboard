@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة المعلمة - أ. عواطف العتيبي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1a5276;--primary-light:#2980b9;--primary-dark:#0e3a5c;--accent:#e74c3c;--accent-light:#ff6b6b;--gold:#f39c12;--gold-light:#f1c40f;--success:#27ae60;--success-light:#2ecc71;--bg:#f0f4f8;--text:#2c3e50;--text-light:#7f8c8d;--border:#dce6f0;--shadow:0 4px 24px rgba(0,0,0,.08);--radius:16px;--radius-sm:10px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.login-overlay{position:fixed;inset:0;background:linear-gradient(135deg,var(--primary-dark),var(--primary),var(--primary-light));display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s,visibility .5s}
+.login-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.login-box{background:#fff;border-radius:24px;padding:48px 40px;width:420px;max-width:90vw;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:slideUp .6s ease}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.login-box .logo{width:80px;height:80px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:36px;color:#fff}
+.login-box h1{font-family:'Cairo',sans-serif;font-size:24px;color:var(--primary);margin-bottom:8px}
+.login-box p{color:var(--text-light);font-size:14px;margin-bottom:28px}
+.login-box input{width:100%;padding:14px 18px;border:2px solid var(--border);border-radius:var(--radius-sm);font-family:'Tajawal',sans-serif;font-size:16px;text-align:center;outline:none;transition:border-color .3s}
+.login-box input:focus{border-color:var(--primary-light)}
+.login-box button{width:100%;padding:14px;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;border:none;border-radius:var(--radius-sm);font-family:'Tajawal',sans-serif;font-size:17px;font-weight:700;cursor:pointer;margin-top:16px;transition:transform .2s,box-shadow .2s}
+.login-box button:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(41,128,185,.4)}
+.login-error{color:var(--accent);font-size:14px;margin-top:12px;display:none}
+.header{background:linear-gradient(135deg,var(--primary-dark),var(--primary),var(--primary-light));color:#fff;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(0,0,0,.15);position:sticky;top:0;z-index:100}
+.header-right{display:flex;align-items:center;gap:16px}
+.header-right .icon{width:48px;height:48px;background:rgba(255,255,255,.15);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.header-right h1{font-family:'Cairo',sans-serif;font-size:22px;font-weight:800}
+.header-right p{font-size:13px;opacity:.85}
+.header-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cloud-badge{background:rgba(39,174,96,.3);padding:6px 14px;border-radius:10px;font-size:13px;display:flex;align-items:center;gap:6px}
+.date-badge{background:rgba(255,255,255,.15);padding:8px 16px;border-radius:10px;font-size:14px}
+.btn-logout{background:rgba(255,255,255,.15);border:none;color:#fff;padding:8px 16px;border-radius:10px;font-family:'Tajawal',sans-serif;font-size:14px;cursor:pointer;transition:background .3s}
+.btn-logout:hover{background:rgba(255,255,255,.25)}
+.tabs-container{display:flex;gap:8px;padding:16px 32px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.tab-btn{padding:10px 24px;border:2px solid var(--border);border-radius:10px;background:#fff;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:600;color:var(--text-light);cursor:pointer;transition:all .3s;white-space:nowrap}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tab-btn:hover:not(.active){border-color:var(--primary-light);color:var(--primary)}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:16px 32px}
+.stat-card{background:#fff;border-radius:var(--radius-sm);padding:16px;text-align:center;box-shadow:var(--shadow);border-top:3px solid var(--primary)}
+.stat-card.gold{border-top-color:var(--gold)}.stat-card.green{border-top-color:var(--success)}.stat-card.red{border-top-color:var(--accent)}
+.stat-card .num{font-family:'Cairo',sans-serif;font-size:28px;font-weight:900;color:var(--primary)}
+.stat-card.gold .num{color:var(--gold)}.stat-card.green .num{color:var(--success)}.stat-card.red .num{color:var(--accent)}
+.stat-card .label{font-size:13px;color:var(--text-light);margin-top:4px}
+.controls-bar{padding:12px 32px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.controls-bar label{font-weight:600;font-size:15px}
+.controls-bar input[type="date"]{padding:8px 14px;border:2px solid var(--border);border-radius:8px;font-family:'Tajawal',sans-serif;font-size:14px;outline:none}
+.controls-bar input[type="date"]:focus{border-color:var(--primary-light)}
+.btn-action{padding:8px 20px;border:none;border-radius:8px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:6px}
+.btn-action:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover:not(:disabled){background:var(--primary-light)}
+.btn-success{background:var(--success);color:#fff}.btn-success:hover:not(:disabled){background:var(--success-light)}
+.btn-danger{background:var(--accent);color:#fff}.btn-danger:hover:not(:disabled){background:var(--accent-light)}
+.btn-gold{background:var(--gold);color:#fff}.btn-gold:hover:not(:disabled){background:var(--gold-light)}
+.view-toggle{display:flex;gap:8px;padding:0 32px;margin-bottom:8px}
+.view-btn{padding:8px 18px;border:2px solid var(--border);border-radius:8px;background:#fff;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:600;color:var(--text-light);cursor:pointer;transition:all .3s}
+.view-btn.active{background:var(--gold);color:#fff;border-color:var(--gold)}
+.table-container{padding:0 32px 32px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+thead th{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;padding:14px 12px;font-size:14px;font-weight:600;text-align:center;white-space:nowrap}
+tbody td{padding:10px 12px;text-align:center;font-size:14px;border-bottom:1px solid var(--border)}
+tbody tr{transition:background .2s}tbody tr:hover{background:#f0f7ff}
+tbody tr:nth-child(even){background:#fafcfe}tbody tr:nth-child(even):hover{background:#f0f7ff}
+td.name-cell{text-align:right;font-weight:600;white-space:nowrap;padding-right:16px}
+td .grade-input{width:60px;padding:6px;border:2px solid var(--border);border-radius:6px;text-align:center;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:600;outline:none;transition:border-color .3s}
+td .grade-input:focus{border-color:var(--primary-light)}
+.att-btn{width:36px;height:36px;border:none;border-radius:8px;font-size:16px;cursor:pointer;transition:all .2s;margin:0 2px}
+.att-btn.present{background:#e8f8f0;color:var(--success)}.att-btn.present.active{background:var(--success);color:#fff;box-shadow:0 2px 8px rgba(39,174,96,.3)}
+.att-btn.absent{background:#fde8e8;color:var(--accent)}.att-btn.absent.active{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(231,76,60,.3)}
+.att-btn.late{background:#fff3e0;color:var(--gold)}.att-btn.late.active{background:var(--gold);color:#fff;box-shadow:0 2px 8px rgba(243,156,18,.3)}
+.total-cell{font-family:'Cairo',sans-serif;font-weight:800;font-size:16px;color:var(--primary)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);color:#fff;padding:14px 28px;border-radius:12px;font-weight:600;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.2);z-index:9999;transition:transform .4s ease}
+.toast.show{transform:translateX(-50%) translateY(0)}.toast.success{background:var(--success)}.toast.error{background:var(--accent)}.toast.info{background:var(--primary)}
+.loading-bar{position:fixed;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary-light),var(--gold),var(--primary-light));background-size:200%;animation:loadAnim 1s linear infinite;z-index:99999;display:none}
+.loading-bar.show{display:block}
+@keyframes loadAnim{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media(max-width:768px){
+  .header{padding:16px;flex-direction:column;gap:12px;text-align:center}
+  .header-left{justify-content:center}
+  .tabs-container{padding:12px 16px}.stats-row{padding:12px 16px;grid-template-columns:repeat(2,1fr)}
+  .controls-bar{padding:8px 16px}.table-container{padding:0 8px 16px}
+  .view-toggle{padding:0 16px}
+  thead th{font-size:12px;padding:10px 6px}tbody td{font-size:13px;padding:8px 4px}
+}
+</style>
+</head>
+<body>
+<div class="loading-bar" id="loadingBar"></div>
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-box">
+    <div class="logo">👩‍🏫</div>
+    <h1>لوحة المعلمة</h1>
+    <p>أ. عواطف صنيتان العتيبي — المتوسطة ٦٤ بمكة</p>
+    <input type="password" id="loginPass" placeholder="أدخلي كلمة المرور" onkeypress="if(event.key==='Enter')doLogin()">
+    <button onclick="doLogin()">دخول</button>
+    <div class="login-error" id="loginError">كلمة المرور غير صحيحة</div>
+  </div>
+</div>
+
+<div id="appShell" style="display:none">
+<div class="header">
+  <div class="header-right">
+    <div class="icon">📋</div>
+    <div><h1>سجل المتابعة</h1><p>أ. عواطف العتيبي — المتوسطة ٦٤ بمكة</p></div>
+  </div>
+  <div class="header-left">
+    <div class="cloud-badge">☁️ سحابي</div>
+    <div class="date-badge" id="todayDate"></div>
+    <button class="btn-logout" onclick="doLogout()">🚪 خروج</button>
+  </div>
+</div>
+
+<div class="tabs-container">
+  <button class="tab-btn active" onclick="switchClass(0,this)">فصل ٤</button>
+  <button class="tab-btn" onclick="switchClass(1,this)">فصل ٦</button>
+  <button class="tab-btn" onclick="switchClass(2,this)">فصل ٥</button>
+</div>
+
+<div class="stats-row" id="statsRow"></div>
+
+<div class="controls-bar">
+  <label>📅 التاريخ:</label>
+  <input type="date" id="dateInput" onchange="loadDayData()">
+  <button class="btn-action btn-success" onclick="saveData()" id="btnSave">💾 حفظ</button>
+  <button class="btn-action btn-gold" onclick="updateHonorBoard()" id="btnHonor">🏆 تحديث لوحة الشرف</button>
+  <button class="btn-action btn-primary" onclick="exportCSV()">📄 CSV</button>
+  <button class="btn-action btn-danger" onclick="resetDay()">🗑️ مسح اليوم</button>
+</div>
+
+<div class="view-toggle">
+  <button class="view-btn active" onclick="switchView('attendance',this)">📋 الحضور</button>
+  <button class="view-btn" onclick="switchView('grades',this)">📊 الدرجات</button>
+  <button class="view-btn" onclick="switchView('summary',this)">📈 الملخص</button>
+</div>
+
+<div class="table-container" id="tableContainer"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SB_URL='https://kqvfymxkvzpnjjrmsabw.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtxdmZ5bXhrdnpwbmpqcm1zYWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2MzMzMDEsImV4cCI6MjA5MDIwOTMwMX0.c-hQp5IZydQD_UBtehZsKMRYRh6QXWZFJ9KImHyBlkI';
+const PASS="awatif64";
+const CLS=[
+{name:"فصل ٤",students:["أريان سعيد عياد","ابتهاج صالح حسن","اسرار يحي علي","الزهراء محمد عبدالمؤمن","ايلان علي سعيد","بشرى أحمد حسين","تولاي عبدالحكيم عامر","جنى محمد مفرح","جواهر حامد مصلح","دانة عبدالله عطيه","دانه تركي سالم","ديمه تركي سهل","راما محمد شدود","رسيل صالح ضيف الله","روانا عبدالكريم أحمد","ريتال عبدالله عابد","ريفال احمد مطلق","ريما على سعيد","ريماس صالح مرزوق","ريمة تركي سهل","ساره سعود دخيل","عائشه نايف شرف الدين","غرام عبدالرحمن تايب","غلا عمر احمد","لتين ماجد حامد","لمار صالح محمد","لمار ماجد علي","لمى ابرهيم منصور","ليال محمد اسماعيل","ليان سطام مسفر","ليان عيضه احمد","ليديا يوسف عبدالرحمن","ملاذ عبدالله احمد","ميار ماهر على","همس فهد هليل","وئام محمد احمد","ولاء علي جابر"]},
+{name:"فصل ٦",students:["أسيل محمد عائض","ألاء راشد عبدالمجيد","اروى عبدالله سعيد","ارياف مطلق سعد","ايثار عبدالله جميل","تالين حسن صليح","تغريد مصطفى عثمان","جمانه خالد لافي","جود منصور مهدي","جوري حسين غازي","حليمه نوهام أحمد","دانه عبدالله أحمد","ديالا زائد محمد","ديمة محمد عالم","رهف علي محمد","ريتاج رويجح سعد","ريماس سالم زغيب","ريوف محمد فيض","سدن سامي حسين","سمر صالح ضاوي","صبا بندر فرج","ضحى يحي حسن","فاطمة محمد رفيق","لمار محمد عامر","ليان رامي عبدالله","ليان محمد يوسف","ليان عبدالعزيز حسن","لين عبدالرحمن يوسف","لين مشهور عقاب","مها نايف مطلق","ميار احمد محمد","نجاة عادل حسن","نوال احمد جميل","نوره محمد علي","وريف وافي مرزوق","ولايف محمد عمران"]},
+{name:"فصل ٥",students:["أروى محمد حسن","أرياف غريب محمد","أشواق لويحان براك","بشرى محمد جلال","بيان محمد جمعان","بيلسان فاضل معيوف","جنا عبدو عبدالله","جود فهد سعد","جود محمد يسلم","حصة عبدالله علي","دانه محمد سعید","ريتاج سعد احمد","ريما حسن عبدالمنعم","ريمان فهد رديد","ساره عبدالله جزاء","غدير محمد عاطف","غزل محمد عكاس","غلا مصلح احمد","غلاء سلطان سالم","غنى احمد مذكر","فاطمه عقيل راشد","لانا عايش عويش","لانا علي حسن","لتين حسن احمد","لمى عاقل سويعد","لورال مبروك صلوح","ليان سالم سعيد","ليان فهد عيفان","لين جمعان على","لين علي سعيد","ميرال محمد ابراهيم","نوره ابراهيم هديه","هديل سعد عون","هديل محمد سليم","وجدان محمد علي","ود ابراهيم عمر","وسن دخيل عيضه","وسن رائد محمد"]}
+];
+
+let curClass=0, curView='attendance', dayData={};
+
+// === SUPABASE ===
+async function sb(table, method, params={}) {
+  let url=`${SB_URL}/rest/v1/${table}`;
+  const h={'apikey':SB_KEY,'Authorization':`Bearer ${SB_KEY}`,'Content-Type':'application/json'};
+  if(method==='POST') h['Prefer']='resolution=merge-duplicates,return=representation';
+  if(method==='GET'||method==='DELETE'){
+    const q=Object.entries(params).map(([k,v])=>`${k}=${encodeURIComponent(v)}`).join('&');
+    if(q) url+='?'+q;
+  }
+  const opts={method,headers:h};
+  if(method==='POST') opts.body=JSON.stringify(params._body||params);
+  const res=await fetch(url,opts);
+  if(!res.ok) throw new Error(await res.text());
+  const txt=await res.text();
+  return txt?JSON.parse(txt):[];
+}
+
+// === LOAD ===
+async function loadDayData(){
+  const date=document.getElementById('dateInput').value;
+  if(!date)return;
+  loading(true);
+  try{
+    const recs=await sb('daily_records','GET',{class_index:`eq.${curClass}`,record_date:`eq.${date}`,select:'*'});
+    initDay();
+    recs.forEach(r=>{
+      if(dayData[r.student_index]) dayData[r.student_index]={att:r.attendance||'',participation:r.participation||'',homework:r.homework||'',exam:r.exam||'',bonus:r.bonus||''};
+    });
+    renderAll();
+    toast('✅ تم التحميل من السحابة','success');
+  }catch(e){console.error(e);toast('❌ خطأ في التحميل','error');}
+  loading(false);
+}
+
+// === SAVE ===
+async function saveData(){
+  const date=document.getElementById('dateInput').value;
+  if(!date){toast('اختاري التاريخ','error');return;}
+  loading(true);
+  document.getElementById('btnSave').disabled=true;
+  try{
+    const rows=[];
+    CLS[curClass].students.forEach((n,i)=>{
+      const d=dayData[i]||{};
+      rows.push({class_index:curClass,student_index:i,record_date:date,attendance:d.att||'',participation:d.participation||'',homework:d.homework||'',exam:d.exam||'',bonus:d.bonus||'',updated_at:new Date().toISOString()});
+    });
+    for(let i=0;i<rows.length;i+=20){
+      await sb('daily_records','POST',{_body:rows.slice(i,i+20)});
+    }
+    toast('💾 تم الحفظ في السحابة','success');
+  }catch(e){console.error(e);toast('❌ خطأ: '+e.message,'error');}
+  document.getElementById('btnSave').disabled=false;
+  loading(false);
+}
+
+// === HONOR BOARD ===
+async function updateHonorBoard(){
+  loading(true);
+  document.getElementById('btnHonor').disabled=true;
+  try{
+    const all=await sb('daily_records','GET',{select:'*'});
+    const hm={};
+    CLS.forEach((c,ci)=>c.students.forEach((n,si)=>{
+      hm[`${ci}_${si}`]={class_index:ci,student_index:si,student_name:n,class_name:c.name,total_score:0,attendance_days:0,total_days:0};
+    }));
+    const seen={};
+    all.forEach(r=>{
+      const k=`${r.class_index}_${r.student_index}`;
+      if(!hm[k])return;
+      const dk=`${k}_${r.record_date}`;
+      if(!seen[dk]){seen[dk]=1;hm[k].total_days++;if(r.attendance==='present')hm[k].attendance_days++;}
+      hm[k].total_score+=(parseFloat(r.participation)||0)+(parseFloat(r.homework)||0)+(parseFloat(r.exam)||0)+(parseFloat(r.bonus)||0);
+    });
+    const rows=Object.values(hm).map(h=>({...h,updated_at:new Date().toISOString()}));
+    for(let i=0;i<rows.length;i+=20){
+      await sb('honor_board','POST',{_body:rows.slice(i,i+20)});
+    }
+    toast('🏆 تم تحديث لوحة الشرف!','success');
+  }catch(e){console.error(e);toast('❌ خطأ: '+e.message,'error');}
+  document.getElementById('btnHonor').disabled=false;
+  loading(false);
+}
+
+// === RESET ===
+async function resetDay(){
+  if(!confirm('متأكدة من مسح بيانات اليوم؟'))return;
+  const date=document.getElementById('dateInput').value;
+  loading(true);
+  try{
+    await sb('daily_records','DELETE',{class_index:`eq.${curClass}`,record_date:`eq.${date}`});
+    initDay();renderAll();toast('🗑️ تم المسح','success');
+  }catch(e){toast('❌ خطأ','error');}
+  loading(false);
+}
+
+// === AUTH ===
+function doLogin(){
+  if(document.getElementById('loginPass').value===PASS){
+    document.getElementById('loginOverlay').classList.add('hidden');
+    document.getElementById('appShell').style.display='';
+    initDate();initDay();loadDayData();
+  }else{document.getElementById('loginError').style.display='block';document.getElementById('loginPass').value='';}
+}
+function doLogout(){
+  document.getElementById('loginOverlay').classList.remove('hidden');
+  document.getElementById('appShell').style.display='none';
+  document.getElementById('loginPass').value='';
+  document.getElementById('loginError').style.display='none';
+}
+
+// === INIT ===
+function initDate(){
+  const t=new Date();
+  document.getElementById('dateInput').value=t.toISOString().split('T')[0];
+  document.getElementById('todayDate').textContent=t.toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+function initDay(){
+  dayData={};
+  CLS[curClass].students.forEach((_,i)=>{dayData[i]={att:'',participation:'',homework:'',exam:'',bonus:''};});
+}
+function switchClass(idx,btn){
+  curClass=idx;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  initDay();loadDayData();
+}
+function switchView(v,btn){
+  curView=v;
+  document.querySelectorAll('.view-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');renderAll();
+}
+
+// === RENDER ===
+function renderAll(){renderStats();renderTable();}
+function renderStats(){
+  const s=CLS[curClass].students;
+  let p=0,a=0,l=0;
+  Object.values(dayData).forEach(d=>{if(d.att==='present')p++;else if(d.att==='absent')a++;else if(d.att==='late')l++;});
+  document.getElementById('statsRow').innerHTML=`
+    <div class="stat-card"><div class="num">${s.length}</div><div class="label">الطالبات</div></div>
+    <div class="stat-card green"><div class="num">${p}</div><div class="label">حاضرة ✅</div></div>
+    <div class="stat-card red"><div class="num">${a}</div><div class="label">غائبة ❌</div></div>
+    <div class="stat-card gold"><div class="num">${l}</div><div class="label">متأخرة ⏰</div></div>`;
+}
+function renderTable(){
+  const sts=CLS[curClass].students;
+  let h='<table><thead><tr><th>#</th><th>اسم الطالبة</th>';
+  if(curView==='attendance')h+='<th>الحضور</th>';
+  else if(curView==='grades')h+='<th>مشاركة<br>(١٠)</th><th>واجبات<br>(١٠)</th><th>اختبار<br>(١٠)</th><th>بونص<br>(٥)</th><th>المجموع</th>';
+  else h+='<th>الحضور</th><th>مشاركة</th><th>واجبات</th><th>اختبار</th><th>بونص</th><th>المجموع</th>';
+  h+='</tr></thead><tbody>';
+  sts.forEach((name,i)=>{
+    const d=dayData[i]||{att:'',participation:'',homework:'',exam:'',bonus:''};
+    h+=`<tr><td>${i+1}</td><td class="name-cell">${name}</td>`;
+    if(curView==='attendance'){
+      h+=`<td><button class="att-btn present ${d.att==='present'?'active':''}" onclick="setAtt(${i},'present')">✓</button><button class="att-btn absent ${d.att==='absent'?'active':''}" onclick="setAtt(${i},'absent')">✗</button><button class="att-btn late ${d.att==='late'?'active':''}" onclick="setAtt(${i},'late')">⏰</button></td>`;
+    }else if(curView==='grades'){
+      const tot=(parseFloat(d.participation)||0)+(parseFloat(d.homework)||0)+(parseFloat(d.exam)||0)+(parseFloat(d.bonus)||0);
+      h+=`<td><input class="grade-input" type="number" min="0" max="10" value="${d.participation}" onchange="setGrade(${i},'participation',this.value)"></td>`;
+      h+=`<td><input class="grade-input" type="number" min="0" max="10" value="${d.homework}" onchange="setGrade(${i},'homework',this.value)"></td>`;
+      h+=`<td><input class="grade-input" type="number" min="0" max="10" value="${d.exam}" onchange="setGrade(${i},'exam',this.value)"></td>`;
+      h+=`<td><input class="grade-input" type="number" min="0" max="5" value="${d.bonus}" onchange="setGrade(${i},'bonus',this.value)"></td>`;
+      h+=`<td class="total-cell">${tot}</td>`;
+    }else{
+      const at=d.att==='present'?'✅':d.att==='absent'?'❌':d.att==='late'?'⏰':'—';
+      const tot=(parseFloat(d.participation)||0)+(parseFloat(d.homework)||0)+(parseFloat(d.exam)||0)+(parseFloat(d.bonus)||0);
+      h+=`<td>${at}</td><td>${d.participation||'—'}</td><td>${d.homework||'—'}</td><td>${d.exam||'—'}</td><td>${d.bonus||'—'}</td><td class="total-cell">${tot||'—'}</td>`;
+    }
+    h+='</tr>';
+  });
+  h+='</tbody></table>';
+  document.getElementById('tableContainer').innerHTML=h;
+}
+
+function setAtt(i,v){dayData[i].att=dayData[i].att===v?'':v;renderAll();}
+function setGrade(i,f,v){dayData[i][f]=v;renderAll();}
+
+// === CSV ===
+function exportCSV(){
+  const date=document.getElementById('dateInput').value,sts=CLS[curClass].students;
+  let csv='\uFEFF'+'الرقم,اسم الطالبة,الحضور,المشاركة,الواجبات,الاختبار,بونص,المجموع\n';
+  sts.forEach((n,i)=>{const d=dayData[i]||{};const at=d.att==='present'?'حاضرة':d.att==='absent'?'غائبة':d.att==='late'?'متأخرة':'—';const tot=(parseFloat(d.participation)||0)+(parseFloat(d.homework)||0)+(parseFloat(d.exam)||0)+(parseFloat(d.bonus)||0);csv+=`${i+1},${n},${at},${d.participation||0},${d.homework||0},${d.exam||0},${d.bonus||0},${tot}\n`;});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`${CLS[curClass].name}_${date}.csv`;a.click();
+  toast('📄 تم التصدير','success');
+}
+
+// === UTILS ===
+function loading(s){document.getElementById('loadingBar').classList.toggle('show',s)}
+function toast(msg,type='success'){const t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+</script>
+</body>
+</html>
